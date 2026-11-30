@@ -234,10 +234,11 @@ class AI(Player):
       for dot in [Dot(-1, 0), Dot(1, 0), Dot(0, -1), Dot(0, 1)]:
         if (self.nextmovearound + dot) in self.oppboard.adots:
           return(self.nextmovearound + dot)
-    else:
-      # here is a simple AI logic based on a random shot
-      dot = self.oppboard.adots[randint(0, len(self.oppboard.adots)-1)]
-      return(dot)
+      # Added in 2026: fall back to a random available cell when no orthogonal neighbor is free
+      self.nextmovearound = None
+    # here is a simple AI logic based on a random shot
+    dot = self.oppboard.adots[randint(0, len(self.oppboard.adots)-1)]
+    return(dot)
 
 class User(Player):
   def ask(self):
