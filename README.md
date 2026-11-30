@@ -3,7 +3,7 @@
 Object-oriented 6 × 6 Battleship game written in Python standard library (October 2021), paired with a standalone 2026 browser JavaScript port for instant play without setup.
 
 **Status:** reproducible demonstration ·
-**Origin:** SkillFactory Fullstack Web Developer course (Python OOP module), October 2021 ·
+**Origin:** SkillFactory Python Fullstack Developer course (Python OOP module), October 2021 ·
 **Case study:** https://portfolio.tyurin.me/fullstack/battleship.html
 
 ## Overview
@@ -15,7 +15,7 @@ The game plays classic Battleship on a 6 × 6 grid (`A`–`F` rows, `1`–`6` co
 
 ## My contribution
 
-- **From the course:** This project was built for the SkillFactory Python OOP "Battleship" course assignment and shares the assignment's eight-class architecture (custom board exception classes, `Dot`, `Ship`, `Board`, `Player`, `AI`, `User`, and `Game`). Course reference archives (`C2.5.zip` and the course plan/reference archive) were omitted from this repository.
+- **From the course:** This project was built for the SkillFactory Python Fullstack Developer "Battleship" course assignment (Python OOP module) and shares the assignment's class architecture (custom board exception classes, `Dot`, `Ship`, `Board`, `Player`, `AI`, `User`, and `Game`). Course reference archives (`C2.5.zip` and the course plan/reference archive) were omitted from this repository.
 - **Original October 2021 work (`original` tag):** I wrote the game implementation in `Battleship.ipynb` and its Colab Python export `battleship.py`, including custom coordinate parsing (`parse`), side-by-side Unicode board formatting, automatic fleet placement with retries, partial diagonal contouring on hits, and adjacent-cell follow-up targeting in `AI.ask()`.
 - **2026 updates (commits after `original`):**
   - Fixed a crash where `AI.ask()` returned `None` when no free orthogonal neighbor remained around the last hit (added a fallback to a random available cell, marked `# Added in 2026:` in `battleship.py` and `Battleship.ipynb`).
@@ -53,9 +53,9 @@ Verified on Windows 11 with CPython 3.12.16 and Node.js:
 - **Verified after 2026 fixes:**
   - Automated simulation of **500 games** (`seeds 1000..1499`, including seed `1002`) under `python -W error::DeprecationWarning` on both `battleship.py` and `Battleship.ipynb`: **500/500 games finished** (`217` player wins, `283` AI wins), **0 `None` returns**, **0 warnings**, **0 errors**, with identical results between the script and notebook.
   - Direct CLI smoke run (`python -W error::DeprecationWarning battleship.py` with automated `Y / Y / :q` input): started cleanly with exit code `0` and 0 warnings.
-  - Core logic of the 2026 browser port (`demo/index.html`) checked against the 2021 Python game across **400 fleet placements (4,800 placement steps)** and **300 games (8,361 shots, 1,312 targeted AI moves, 2,982 random AI moves, and all 82 stuck-AI positions)**: **0 mismatches** (`placement_mismatch=0`, `state_mismatch=0`, `ai_det_mismatch=0`, `turn_mismatch=0`, `none_ok=82/82`).
+  - Core logic of the 2026 browser port (`demo/index.html`) checked against the 2021 Python game in Node.js across **400 fleet placements (4,800 placement steps)** and **300 games (8,361 shots, 1,312 targeted AI moves, 2,982 random AI moves, and all 82 stuck-AI positions)**: zero mismatches in ship placement, board state, turn order, or computer move selection, and all 82 stuck-AI positions matched.
+  - Browser check of `demo/index.html`: played in a live browser (one manual click and 32 full games via programmatic clicks with sped-up computer turns); all games finished with zero JavaScript errors, and there was no horizontal scrolling at 375 px viewport width.
 - **Not checked:**
-  - Interactive visual rendering of `demo/index.html` in a live desktop browser was not automated (only the embedded game logic was verified programmatically in Node.js).
   - `Battleship.ipynb` was verified by executing all code cells programmatically in Python rather than typing interactive moves in a live Jupyter UI.
 
 ## Limitations
@@ -71,4 +71,4 @@ Original Python work: October 2021. The `original` tag (`1bc135f`) contains the 
 
 ## License
 
-My original Python implementation (October 2021) and the 2026 JavaScript port are licensed under the [MIT License](LICENSE). The game specification and shared eight-class architecture come from the SkillFactory Python OOP course assignment and are not covered by the MIT License.
+My original Python implementation (October 2021) and the 2026 JavaScript port are licensed under the [MIT License](LICENSE). The game specification and shared class architecture come from the SkillFactory Python Fullstack Developer course assignment and are not covered by the MIT License.
