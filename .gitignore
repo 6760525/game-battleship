@@ -1,0 +1,24 @@
+# secrets and local settings
+.env
+.env.*
+!.env.example
+
+# databases and data
+*.sqlite3
+*.sqlite
+*.db
+data/
+
+# environments and caches
+venv/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# builds and editors
+dist/
+build/
+.idea/
+.vs/
