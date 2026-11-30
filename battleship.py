@@ -338,7 +338,8 @@ class Game:
 
   def loop(self):
     pronoun = ['You', 'AI']
-    turn = ~(input('Do you want to start? [Y/n]').upper() != 'N')
+    # Fixed in 2026: convert bool to int before bitwise inversion (deprecated in Python 3.12, error in 3.16)
+    turn = ~int(input('Do you want to start? [Y/n]').upper() != 'N')
   
     while True:
       move = self.players[turn].move() # get a dot to shoot
