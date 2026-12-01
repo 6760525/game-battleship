@@ -54,7 +54,7 @@ Verified on Windows 11 with CPython 3.12.16 and Node.js:
   - Automated simulation of **500 games** (`seeds 1000..1499`, including seed `1002`) under `python -W error::DeprecationWarning` on both `battleship.py` and `Battleship.ipynb`: **500/500 games finished** (`217` player wins, `283` AI wins), **0 `None` returns**, **0 warnings**, **0 errors**, with identical results between the script and notebook.
   - Direct CLI smoke run (`python -W error::DeprecationWarning battleship.py` with automated `Y / Y / :q` input): started cleanly with exit code `0` and 0 warnings.
   - Core logic of the 2026 browser port (`demo/index.html`) checked against the 2021 Python game in Node.js across **400 fleet placements (4,800 placement steps)** and **300 games (8,361 shots, 1,312 targeted AI moves, 2,982 random AI moves, and all 82 stuck-AI positions)**: zero mismatches in ship placement, board state, turn order, or computer move selection, and all 82 stuck-AI positions matched.
-  - Browser check of `demo/index.html`: played in a live browser (one manual click and 32 full games via programmatic clicks with sped-up computer turns); all games finished with zero JavaScript errors, and there was no horizontal scrolling at 375 px viewport width.
+  - Browser check of `demo/index.html`: played in a live browser (one single click and 32 full games via programmatic clicks with sped-up computer turns); all games finished with zero JavaScript errors, and there was no horizontal scrolling at 375 px viewport width.
 - **Not checked:**
   - `Battleship.ipynb` was verified by executing all code cells programmatically in Python rather than typing interactive moves in a live Jupyter UI.
 
